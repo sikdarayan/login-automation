@@ -60,10 +60,13 @@ public class LoginTest {
 			loginpage.clickLogout();
 			
 			//negative scenarios
+			
 			loginpage.clickSubmit();
 			
 			String actualErrorMessage = loginpage.checkErrorMessage();
 			String expectedErrorMessage = "Your username is invalid!";
+			
+			System.out.println(actualErrorMessage);
 			
 			Assert.assertEquals(actualErrorMessage, expectedErrorMessage);
 			

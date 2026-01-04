@@ -44,7 +44,7 @@ public class LoginPage {
 	@FindBy(xpath="//div[contains(text(),'Your username is invalid!')]")
 	private WebElement errorMessage;
 	
-	//getting the page header
+	//getting the page header	
 	public String getPageHeader() {
 		return pageHeader.getText();
 	}
@@ -74,9 +74,9 @@ public class LoginPage {
 		return successMessageAfterLogIn.getText();
 	}
 	
-	//Check Log out button is present
+	//Check Log out button is present with explicit wait
 	public boolean checkLogOutButtonIsVisible() {
-		return wait.until(ExpectedConditions.visibilityOf(logOutButton)).isDisplayed();
+		return logOutButton.isDisplayed();
 	}
 	
 	//Click on Log out 
@@ -84,8 +84,9 @@ public class LoginPage {
 		logOutButton.click();
 	}
 	
-	//Check error message when Username with explicit wait and Password field is empty and user clicks on Submit
+	//Check error message when Username and Password field is empty and user clicks on Submit
 	public String checkErrorMessage() {
+		wait.until(ExpectedConditions.visibilityOf(errorMessage));
 		return errorMessage.getText();
 	}
 }
